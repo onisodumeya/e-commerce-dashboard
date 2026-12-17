@@ -1,7 +1,7 @@
 import { MdAccountCircle } from "react-icons/md";
-import { LayoutDashboard, Receipt, Package, LogOut, User2 } from "lucide-react";
+import { LayoutDashboard, Receipt, Package, User2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { logout } from "../utils/auth.ts";
+import { demoUser } from "../utils/demoUser.ts";
 import { useTheme } from "../context/ThemeContext.tsx";
 
 function Sidebar() {
@@ -12,23 +12,18 @@ function Sidebar() {
     { path: "/Products", label: "Products", icon: Package },
   ];
 
-  const admin = localStorage.getItem("currentUser");
-
-  if (!admin) return;
-  const user = JSON.parse(admin);
-
   const { theme } = useTheme();
   return (
     <nav
-      className={`hidden lg:flex flex-col w-1/5 items-start justify-between gap-3 py-5 px-5 border-r ${theme == "dark" ? "border-r-blue-950" : "border-r-gray-200"} h-screen fixed left-0 top-0 transition-colors duration-300`}
+      className={`hidden lg:flex flex-col w-1/5 items-start justify-start gap-3 py-5 px-5 border-r ${theme == "dark" ? "border-r-blue-950" : "border-r-gray-200"} h-screen fixed left-0 top-0 transition-colors duration-300`}
     >
       <div
         className={`flex items-center gap-2 shadow-sm py-2 px-3 w-full rounded-lg mb-5 ${theme == "dark" ? "bg-blue-800/20" : "bg-blue-100"}`}
       >
         <MdAccountCircle size={40} />
         <div className="flex flex-col items-start text-sm">
-          <p className="font-bold">Admin</p>
-          <p>{user.name}</p>
+          <p className="font-bold">{demoUser.role}</p>
+          <p>{demoUser.name}</p>
         </div>
       </div>
 
@@ -54,13 +49,6 @@ function Sidebar() {
         })}
       </div>
 
-      <button
-        onClick={logout}
-        className={`flex items-center gap-2 px-3 py-2 rounded-lg mb-2 transition-colors duration-300 w-full text-red-600 ${theme == "dark" ? "hover:bg-blue-950 hover:text-white" : "hover:bg-blue-100"} cursor-pointer`}
-      >
-        <LogOut size={20} />
-        <span>Logout</span>
-      </button>
     </nav>
   );
 }
